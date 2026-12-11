@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-aws",
+  "name": "AWS",
+  "description": "Active AWS profile from AWS_PROFILE or AWS_VAULT, optionally with the region.",
+  "target": "segment",
+  "variable": "pr_aws",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_AWS_SYMBOL": {
+      "type": "string",
+      "default": "󰸏",
+      "description": "Symbol before the AWS profile."
+    },
+    "PR_AWS_SHOW_REGION": {
+      "type": "number",
+      "default": 0,
+      "description": "Set to 1 to show the region (AWS_REGION or AWS_DEFAULT_REGION) after the profile."
+    }
+  },
+  "variants": [
+    {
+      "id": "profile",
+      "description": "An AWS profile is active: symbol and profile name in yellow, with the region when PR_AWS_SHOW_REGION=1.",
+      "when": {
+        "envs": "aws"
+      },
+      "sample": [
+        {
+          "text": "{PR_AWS_SYMBOL} ",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": "production",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Neither AWS_PROFILE nor AWS_VAULT is set.",
+      "sample": []
+    }
+  ]
+}
